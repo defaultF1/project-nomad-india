@@ -690,7 +690,7 @@ export default function ZimRemoteExplorer() {
                   {
                     accessor: 'updated',
                     render(record) {
-                      return new Intl.DateTimeFormat('en-US', {
+                      return new Intl.DateTimeFormat('en-IN', {
                         dateStyle: 'medium',
                       }).format(new Date(record.updated))
                     },
@@ -772,7 +772,7 @@ export default function ZimRemoteExplorer() {
                             <div>
                               <span className="text-text-muted">Issued: </span>
                               <span className="text-text-primary">
-                                {new Intl.DateTimeFormat('en-US', {
+                                {new Intl.DateTimeFormat('en-IN', {
                                   dateStyle: 'medium',
                                 }).format(issuedDate!)}
                               </span>

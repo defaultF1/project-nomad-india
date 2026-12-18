@@ -31,7 +31,7 @@ export default function RemedySafetyNote() {
         </p>
         <p className="text-amber-800">
           In an emergency, or if symptoms are severe or worsening,{' '}
-          <strong>seek real medical care — call emergency services</strong>.
+          <strong>seek real medical care — call emergency services (112, or 108 for an ambulance)</strong>.
         </p>
       </div>
     </div>

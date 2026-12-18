@@ -72,11 +72,11 @@ export default function DrugDisclaimerModal({ open, onAcknowledge }: { open: boo
                 </li>
                 <li>
                   In an emergency, or if symptoms are severe, worsening, or you&rsquo;re unsure,{' '}
-                  <strong>contact a medical professional or call emergency services</strong>.
+                  <strong>contact a medical professional or call emergency services (112, or 108 for an ambulance)</strong>.
                 </li>
               </ul>
               <p className="text-xs text-text-muted">
-                Data is from openFDA (U.S. FDA, public domain). NOMAD is not affiliated with or endorsed by the FDA.
+                Data is from openFDA (U.S. FDA, public domain). NOMAD is not affiliated with or endorsed by the FDA. Labels describe products sold in the United States, not India.
               </p>
             </div>
 

@@ -3,9 +3,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { IconExternalLink, IconPhoneCall } from '@tabler/icons-react'
 import AppLayout from '~/layouts/AppLayout'
 import StyledButton from '~/components/StyledButton'
-import LanguagePicker, { useIndiaLanguage } from '~/components/india/LanguagePicker'
+import LanguagePicker, { IndiaLabel, useIndiaLanguage } from '~/components/india/LanguagePicker'
+import { useNotifications } from '~/context/NotificationContext'
 import api from '~/lib/api'
-import { t } from '../../constants/emergency_i18n'
 import type { FirstAidManualStatus } from '../../types/first_aid'
 
 const MANUALS_KEY = ['first-aid-manuals']
@@ -19,7 +19,7 @@ const MANUALS_KEY = ['first-aid-manuals']
  */
 export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
   const { lang, setLang, language } = useIndiaLanguage()
-  const dir = language.rtl ? 'rtl' : 'ltr'
+  const { addNotification } = useNotifications()
   const queryClient = useQueryClient()
 
   const { data: manuals = props.manuals } = useQuery({
@@ -33,13 +33,24 @@ export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: MANUALS_KEY })
 
+  // The API helpers return undefined when a request fails, so say so: without
+  // this a failed click would look like nothing happened.
   const download = async (id: string) => {
-    await api.downloadFirstAidManual(id)
+    const result = await api.downloadFirstAidManual(id)
+    if (!result) {
+      addNotification({
+        type: 'error',
+        message: 'Could not start the download. Check that this device is online and try again.',
+      })
+    }
     refresh()
   }
 
   const remove = async (id: string) => {
-    await api.removeFirstAidManual(id)
+    const result = await api.removeFirstAidManual(id)
+    if (!result) {
+      addNotification({ type: 'error', message: 'Could not remove this manual. Try again.' })
+    }
     refresh()
   }
 
@@ -49,8 +60,8 @@ export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
 
       <div className="p-4 max-w-3xl mx-auto w-full">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-          <h1 className="text-3xl font-bold text-text-primary" dir={dir}>
-            {t(lang, 'fa_title')}
+          <h1 className="text-3xl font-bold text-text-primary">
+            <IndiaLabel language={language} labelKey="fa_title" />
           </h1>
           <LanguagePicker lang={lang} onChange={setLang} />
         </div>
@@ -102,7 +113,7 @@ export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
                       rel="noopener noreferrer"
                     >
                       <StyledButton variant="primary" icon="IconBook">
-                        <span dir={dir}>{t(lang, 'open')}</span>
+                        <IndiaLabel language={language} labelKey="open" />
                       </StyledButton>
                     </a>
                     <StyledButton variant="ghost" onClick={() => remove(manual.id)}>
@@ -116,7 +127,7 @@ export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
                     loading={manual.state === 'downloading'}
                     onClick={() => download(manual.id)}
                   >
-                    <span dir={dir}>{t(lang, 'download')}</span>
+                    <IndiaLabel language={language} labelKey="download" />
                   </StyledButton>
                 )}
                 <a
@@ -137,8 +148,8 @@ export default function FirstAid(props: { manuals: FirstAidManualStatus[] }) {
           className="flex items-center gap-3 rounded-lg border border-border-default p-4 mb-6 text-desert-red hover:bg-surface-secondary"
         >
           <IconPhoneCall size={28} />
-          <span className="text-lg font-semibold" dir={dir}>
-            {t(lang, 'title')}
+          <span className="text-lg font-semibold">
+            <IndiaLabel language={language} labelKey="title" />
           </span>
         </Link>
 

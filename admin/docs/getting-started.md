@@ -63,7 +63,7 @@ If this is your first time using NOMAD, the Easy Setup wizard will help you get 
 
 The wizard walks you through four simple steps:
 1. **Capabilities** — Choose what to enable: Information Library, AI Assistant, Education Platform, Maps, Data Tools, and Notes
-2. **Maps** — Select geographic regions for offline maps
+2. **Maps** — India's map is added after setup: Settings → Maps Manager → Download India Map
 3. **Content** — Choose curated content collections with Essential, Standard, or Comprehensive tiers
 
 ![Content tiers — Essential, Standard, and Comprehensive](/docs/easy-setup-tiers.webp)
@@ -175,7 +175,7 @@ View maps without internet. Download the regions you need before going offline.
 
 **To add more map regions:**
 1. Go to **Settings → Maps Manager**
-2. Select the regions you need
+2. Click **Download India Map**, or **Choose Countries** for neighbouring countries
 3. Click Download
 
 **Tip:** Download maps for areas you travel to frequently, plus neighboring regions just in case.

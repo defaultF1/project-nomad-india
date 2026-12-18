@@ -289,11 +289,11 @@ Reads the Information Library in another language. Open an article and a **Trans
 
 **Why this instead of the AI Assistant:** the AI Assistant can translate, but this is roughly 1,600 times faster on the same machine, and it does not need a graphics card, so it works on every NOMAD. It is also more careful with names: asked to translate a page, the AI Assistant will happily translate "Project NOMAD" into another language, and this will not.
 
-**Choosing languages:** French, Spanish and German are set up by default. To add or remove languages:
+**Choosing languages:** Hindi, Bengali and Tamil are set up by default. Telugu, Marathi, Gujarati, Kannada, Malayalam and Urdu are also supported. To add or remove languages:
 
 1. In the **Supply Depot**, open the Translated Library's **Manage** menu and choose **Edit**.
-2. Under **Environment Variables**, find `TRANSLATE_LANGS=fr,es,de`.
-3. Change the list of language codes, separated by commas. For example, `TRANSLATE_LANGS=fr,es,de,sv` adds Swedish.
+2. Under **Environment Variables**, find `TRANSLATE_LANGS=hi,bn,ta`.
+3. Change the list of language codes, separated by commas. For example, `TRANSLATE_LANGS=hi,bn,ta,te` adds Telugu.
 4. Click **Save**. The app restarts, downloads any new languages, and adds a button for each one to the **Translate this page** bar.
 
 Adding a language needs an internet connection, and each one takes between about 45 MB and 140 MB of disk. Languages you already have keep working offline. Removing a code from the list does not remove a language you have already downloaded; it stays in `storage/translate/models` and keeps its button.

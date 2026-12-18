@@ -1,5 +1,5 @@
 {
-  "spec_version": "2026-03-15",
+  "spec_version": "2026-12-18-india",
   "categories": [
     {
       "name": "Medicine",
@@ -32,7 +32,9 @@
             },
             {
               "id": "irp.fas.org_en_military-medicine",
-              "previous_ids": ["fas-military-medicine_en"],
+              "previous_ids": [
+                "fas-military-medicine_en"
+              ],
               "version": "2026-10",
               "title": "Military Medicine",
               "description": "Tactical and field medicine manuals",
@@ -147,7 +149,9 @@
             },
             {
               "id": "canadian-prepper_en_winterprepping",
-              "previous_ids": ["canadian_prepper_winterprepping_en"],
+              "previous_ids": [
+                "canadian_prepper_winterprepping_en"
+              ],
               "version": "2026-08",
               "title": "Canadian Prepper: Winter Prepping",
               "description": "Video guides for winter survival and cold weather emergencies",
@@ -156,7 +160,9 @@
             },
             {
               "id": "canadian-prepper_en_bugoutroll",
-              "previous_ids": ["canadian_prepper_bugoutroll_en"],
+              "previous_ids": [
+                "canadian_prepper_bugoutroll_en"
+              ],
               "version": "2026-07",
               "title": "Canadian Prepper: Bug Out Roll",
               "description": "Essential gear selection for your bug-out bag",
@@ -197,7 +203,9 @@
             },
             {
               "id": "canadian-prepper_en_bugoutconcepts",
-              "previous_ids": ["canadian_prepper_bugoutconcepts_en"],
+              "previous_ids": [
+                "canadian_prepper_bugoutconcepts_en"
+              ],
               "version": "2026-08",
               "title": "Canadian Prepper: Bug Out Concepts",
               "description": "Strategies and planning for emergency evacuation",
@@ -222,7 +230,9 @@
           "resources": [
             {
               "id": "canadian-prepper_en_preppingfood",
-              "previous_ids": ["canadian_prepper_preppingfood_en"],
+              "previous_ids": [
+                "canadian_prepper_preppingfood_en"
+              ],
               "version": "2026-07",
               "title": "Canadian Prepper: Prepping Food",
               "description": "Long-term food storage and survival meal preparation",
@@ -696,6 +706,1002 @@
               "description": "Linux command reference and system administration",
               "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim",
               "size_mb": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hindi (हिन्दी)",
+      "slug": "lang-hi",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Hindi.",
+      "language": "hi",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-hi-essential",
+          "description": "Hindi Wikipedia without images plus the Hindi medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_hi_all_nopic",
+              "version": "2026-10",
+              "title": "Hindi Wikipedia (no images)",
+              "description": "Every Hindi Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_hi_all_nopic_2026-10.zim",
+              "size_mb": 876
+            },
+            {
+              "id": "wikipedia_hi_medicine_maxi",
+              "version": "2026-10",
+              "title": "Hindi Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Hindi, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_hi_medicine_maxi_2026-10.zim",
+              "size_mb": 61
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-hi-standard",
+          "description": "Adds Hindi dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-hi-essential",
+          "resources": [
+            {
+              "id": "phet_hi_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Hindi)",
+              "description": "Interactive physics, chemistry and maths simulations in Hindi",
+              "url": "https://download.kiwix.org/zim/phet/phet_hi_all_2026-11.zim",
+              "size_mb": 105
+            },
+            {
+              "id": "wiktionary_hi_all_nopic",
+              "version": "2026-10",
+              "title": "Hindi Wiktionary",
+              "description": "Hindi dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_hi_all_nopic_2026-10.zim",
+              "size_mb": 103
+            },
+            {
+              "id": "wikibooks_hi_all_maxi",
+              "version": "2026-10",
+              "title": "Hindi Wikibooks",
+              "description": "Open textbooks in Hindi",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_hi_all_maxi_2026-10.zim",
+              "size_mb": 23
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-hi-comprehensive",
+          "description": "Adds Hindi Wikipedia with images.",
+          "includesTier": "lang-hi-standard",
+          "resources": [
+            {
+              "id": "wikipedia_hi_all_maxi",
+              "version": "2026-10",
+              "title": "Hindi Wikipedia (with images)",
+              "description": "Every Hindi Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_hi_all_maxi_2026-10.zim",
+              "size_mb": 1832
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bengali (বাংলা)",
+      "slug": "lang-bn",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Bengali.",
+      "language": "bn",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-bn-essential",
+          "description": "Bengali Wikipedia without images plus the Bengali medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_bn_all_nopic",
+              "version": "2026-10",
+              "title": "Bengali Wikipedia (no images)",
+              "description": "Every Bengali Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_bn_all_nopic_2026-10.zim",
+              "size_mb": 1534
+            },
+            {
+              "id": "wikipedia_bn_medicine_maxi",
+              "version": "2026-10",
+              "title": "Bengali Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Bengali, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_bn_medicine_maxi_2026-10.zim",
+              "size_mb": 135
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-bn-standard",
+          "description": "Adds Bengali dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-bn-essential",
+          "resources": [
+            {
+              "id": "phet_bn_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Bengali)",
+              "description": "Interactive physics, chemistry and maths simulations in Bengali",
+              "url": "https://download.kiwix.org/zim/phet/phet_bn_all_2026-11.zim",
+              "size_mb": 93
+            },
+            {
+              "id": "wiktionary_bn_all_nopic",
+              "version": "2026-10",
+              "title": "Bengali Wiktionary",
+              "description": "Bengali dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_bn_all_nopic_2026-10.zim",
+              "size_mb": 196
+            },
+            {
+              "id": "wikibooks_bn_all_maxi",
+              "version": "2026-10",
+              "title": "Bengali Wikibooks",
+              "description": "Open textbooks in Bengali",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_bn_all_maxi_2026-10.zim",
+              "size_mb": 184
+            },
+            {
+              "id": "wikisource_bn_all_nopic",
+              "version": "2026-10",
+              "title": "Bengali Wikisource",
+              "description": "Literature and source texts in Bengali",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_bn_all_nopic_2026-10.zim",
+              "size_mb": 117
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-bn-comprehensive",
+          "description": "Adds Bengali Wikipedia with images.",
+          "includesTier": "lang-bn-standard",
+          "resources": [
+            {
+              "id": "wikipedia_bn_all_maxi",
+              "version": "2026-10",
+              "title": "Bengali Wikipedia (with images)",
+              "description": "Every Bengali Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_bn_all_maxi_2026-10.zim",
+              "size_mb": 3540
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Marathi (मराठी)",
+      "slug": "lang-mr",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Marathi.",
+      "language": "mr",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-mr-essential",
+          "description": "Marathi Wikipedia without images plus the Marathi medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_mr_all_nopic",
+              "version": "2026-10",
+              "title": "Marathi Wikipedia (no images)",
+              "description": "Every Marathi Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_mr_all_nopic_2026-10.zim",
+              "size_mb": 372
+            },
+            {
+              "id": "wikipedia_mr_medicine_maxi",
+              "version": "2026-10",
+              "title": "Marathi Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Marathi, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_mr_medicine_maxi_2026-10.zim",
+              "size_mb": 12
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-mr-standard",
+          "description": "Adds Marathi dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-mr-essential",
+          "resources": [
+            {
+              "id": "phet_mr_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Marathi)",
+              "description": "Interactive physics, chemistry and maths simulations in Marathi",
+              "url": "https://download.kiwix.org/zim/phet/phet_mr_all_2026-11.zim",
+              "size_mb": 77
+            },
+            {
+              "id": "wiktionary_mr_all_nopic",
+              "version": "2026-10",
+              "title": "Marathi Wiktionary",
+              "description": "Marathi dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_mr_all_nopic_2026-10.zim",
+              "size_mb": 3
+            },
+            {
+              "id": "wikibooks_mr_all_maxi",
+              "version": "2026-10",
+              "title": "Marathi Wikibooks",
+              "description": "Open textbooks in Marathi",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_mr_all_maxi_2026-10.zim",
+              "size_mb": 16
+            },
+            {
+              "id": "wikisource_mr_all_nopic",
+              "version": "2026-10",
+              "title": "Marathi Wikisource",
+              "description": "Literature and source texts in Marathi",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_mr_all_nopic_2026-10.zim",
+              "size_mb": 44
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-mr-comprehensive",
+          "description": "Adds Marathi Wikipedia with images.",
+          "includesTier": "lang-mr-standard",
+          "resources": [
+            {
+              "id": "wikipedia_mr_all_maxi",
+              "version": "2026-10",
+              "title": "Marathi Wikipedia (with images)",
+              "description": "Every Marathi Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_mr_all_maxi_2026-10.zim",
+              "size_mb": 771
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Telugu (తెలుగు)",
+      "slug": "lang-te",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Telugu.",
+      "language": "te",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-te-essential",
+          "description": "Telugu Wikipedia without images plus the Telugu medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_te_all_nopic",
+              "version": "2026-10",
+              "title": "Telugu Wikipedia (no images)",
+              "description": "Every Telugu Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_te_all_nopic_2026-10.zim",
+              "size_mb": 828
+            },
+            {
+              "id": "wikipedia_te_medicine_maxi",
+              "version": "2026-10",
+              "title": "Telugu Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Telugu, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_te_medicine_maxi_2026-10.zim",
+              "size_mb": 47
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-te-standard",
+          "description": "Adds Telugu dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-te-essential",
+          "resources": [
+            {
+              "id": "phet_te_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Telugu)",
+              "description": "Interactive physics, chemistry and maths simulations in Telugu",
+              "url": "https://download.kiwix.org/zim/phet/phet_te_all_2026-11.zim",
+              "size_mb": 107
+            },
+            {
+              "id": "wiktionary_te_all_nopic",
+              "version": "2026-10",
+              "title": "Telugu Wiktionary",
+              "description": "Telugu dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_te_all_nopic_2026-10.zim",
+              "size_mb": 81
+            },
+            {
+              "id": "wikibooks_te_all_maxi",
+              "version": "2026-10",
+              "title": "Telugu Wikibooks",
+              "description": "Open textbooks in Telugu",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_te_all_maxi_2026-10.zim",
+              "size_mb": 21
+            },
+            {
+              "id": "wikisource_te_all_nopic",
+              "version": "2026-10",
+              "title": "Telugu Wikisource",
+              "description": "Literature and source texts in Telugu",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_te_all_nopic_2026-10.zim",
+              "size_mb": 293
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-te-comprehensive",
+          "description": "Adds Telugu Wikipedia with images.",
+          "includesTier": "lang-te-standard",
+          "resources": [
+            {
+              "id": "wikipedia_te_all_maxi",
+              "version": "2026-10",
+              "title": "Telugu Wikipedia (with images)",
+              "description": "Every Telugu Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_te_all_maxi_2026-10.zim",
+              "size_mb": 1790
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tamil (தமிழ்)",
+      "slug": "lang-ta",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Tamil.",
+      "language": "ta",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-ta-essential",
+          "description": "Tamil Wikipedia without images plus the Tamil medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_ta_all_nopic",
+              "version": "2026-06",
+              "title": "Tamil Wikipedia (no images)",
+              "description": "Every Tamil Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ta_all_nopic_2026-06.zim",
+              "size_mb": 974
+            },
+            {
+              "id": "wikipedia_ta_medicine_maxi",
+              "version": "2026-10",
+              "title": "Tamil Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Tamil, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ta_medicine_maxi_2026-10.zim",
+              "size_mb": 71
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-ta-standard",
+          "description": "Adds Tamil dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-ta-essential",
+          "resources": [
+            {
+              "id": "phet_ta_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Tamil)",
+              "description": "Interactive physics, chemistry and maths simulations in Tamil",
+              "url": "https://download.kiwix.org/zim/phet/phet_ta_all_2026-11.zim",
+              "size_mb": 78
+            },
+            {
+              "id": "wiktionary_ta_all_nopic",
+              "version": "2026-09",
+              "title": "Tamil Wiktionary",
+              "description": "Tamil dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_ta_all_nopic_2026-09.zim",
+              "size_mb": 245
+            },
+            {
+              "id": "wikibooks_ta_all_maxi",
+              "version": "2026-10",
+              "title": "Tamil Wikibooks",
+              "description": "Open textbooks in Tamil",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_ta_all_maxi_2026-10.zim",
+              "size_mb": 14
+            },
+            {
+              "id": "wikisource_ta_all_nopic",
+              "version": "2026-10",
+              "title": "Tamil Wikisource",
+              "description": "Literature and source texts in Tamil",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_ta_all_nopic_2026-10.zim",
+              "size_mb": 226
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-ta-comprehensive",
+          "description": "Adds Tamil Wikipedia with images.",
+          "includesTier": "lang-ta-standard",
+          "resources": [
+            {
+              "id": "wikipedia_ta_all_maxi",
+              "version": "2026-06",
+              "title": "Tamil Wikipedia (with images)",
+              "description": "Every Tamil Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ta_all_maxi_2026-06.zim",
+              "size_mb": 2536
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gujarati (ગુજરાતી)",
+      "slug": "lang-gu",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Gujarati.",
+      "language": "gu",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-gu-essential",
+          "description": "Gujarati Wikipedia without images plus the Gujarati medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_gu_all_nopic",
+              "version": "2026-10",
+              "title": "Gujarati Wikipedia (no images)",
+              "description": "Every Gujarati Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_gu_all_nopic_2026-10.zim",
+              "size_mb": 113
+            },
+            {
+              "id": "wikipedia_gu_medicine_maxi",
+              "version": "2026-10",
+              "title": "Gujarati Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Gujarati, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_gu_medicine_maxi_2026-10.zim",
+              "size_mb": 10
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-gu-standard",
+          "description": "Adds Gujarati dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-gu-essential",
+          "resources": [
+            {
+              "id": "phet_gu_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Gujarati)",
+              "description": "Interactive physics, chemistry and maths simulations in Gujarati",
+              "url": "https://download.kiwix.org/zim/phet/phet_gu_all_2026-11.zim",
+              "size_mb": 102
+            },
+            {
+              "id": "wiktionary_gu_all_nopic",
+              "version": "2026-10",
+              "title": "Gujarati Wiktionary",
+              "description": "Gujarati dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_gu_all_nopic_2026-10.zim",
+              "size_mb": 3
+            },
+            {
+              "id": "wikisource_gu_all_nopic",
+              "version": "2026-10",
+              "title": "Gujarati Wikisource",
+              "description": "Literature and source texts in Gujarati",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_gu_all_nopic_2026-10.zim",
+              "size_mb": 45
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-gu-comprehensive",
+          "description": "Adds Gujarati Wikipedia with images.",
+          "includesTier": "lang-gu-standard",
+          "resources": [
+            {
+              "id": "wikipedia_gu_all_maxi",
+              "version": "2026-10",
+              "title": "Gujarati Wikipedia (with images)",
+              "description": "Every Gujarati Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_gu_all_maxi_2026-10.zim",
+              "size_mb": 258
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Urdu (اردو)",
+      "slug": "lang-ur",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Urdu.",
+      "language": "ur",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-ur-essential",
+          "description": "Urdu Wikipedia without images plus the Urdu medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_ur_all_nopic",
+              "version": "2026-07",
+              "title": "Urdu Wikipedia (no images)",
+              "description": "Every Urdu Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ur_all_nopic_2026-07.zim",
+              "size_mb": 2185
+            },
+            {
+              "id": "wikipedia_ur_medicine_maxi",
+              "version": "2026-10",
+              "title": "Urdu Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Urdu, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ur_medicine_maxi_2026-10.zim",
+              "size_mb": 39
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-ur-standard",
+          "description": "Adds Urdu dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-ur-essential",
+          "resources": [
+            {
+              "id": "phet_ur_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Urdu)",
+              "description": "Interactive physics, chemistry and maths simulations in Urdu",
+              "url": "https://download.kiwix.org/zim/phet/phet_ur_all_2026-11.zim",
+              "size_mb": 42
+            },
+            {
+              "id": "wiktionary_ur_all_nopic",
+              "version": "2026-10",
+              "title": "Urdu Wiktionary",
+              "description": "Urdu dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_ur_all_nopic_2026-10.zim",
+              "size_mb": 14
+            },
+            {
+              "id": "wikibooks_ur_all_maxi",
+              "version": "2026-10",
+              "title": "Urdu Wikibooks",
+              "description": "Open textbooks in Urdu",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_ur_all_maxi_2026-10.zim",
+              "size_mb": 4
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-ur-comprehensive",
+          "description": "Adds Urdu Wikipedia with images.",
+          "includesTier": "lang-ur-standard",
+          "resources": [
+            {
+              "id": "wikipedia_ur_all_maxi",
+              "version": "2026-10",
+              "title": "Urdu Wikipedia (with images)",
+              "description": "Every Urdu Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ur_all_maxi_2026-10.zim",
+              "size_mb": 6252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kannada (ಕನ್ನಡ)",
+      "slug": "lang-kn",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Kannada.",
+      "language": "kn",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-kn-essential",
+          "description": "Kannada Wikipedia without images plus the Kannada medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_kn_all_nopic",
+              "version": "2026-10",
+              "title": "Kannada Wikipedia (no images)",
+              "description": "Every Kannada Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_kn_all_nopic_2026-10.zim",
+              "size_mb": 280
+            },
+            {
+              "id": "wikipedia_kn_medicine_maxi",
+              "version": "2026-10",
+              "title": "Kannada Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Kannada, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_kn_medicine_maxi_2026-10.zim",
+              "size_mb": 36
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-kn-standard",
+          "description": "Adds Kannada dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-kn-essential",
+          "resources": [
+            {
+              "id": "phet_kn_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Kannada)",
+              "description": "Interactive physics, chemistry and maths simulations in Kannada",
+              "url": "https://download.kiwix.org/zim/phet/phet_kn_all_2026-11.zim",
+              "size_mb": 66
+            },
+            {
+              "id": "wiktionary_kn_all_nopic",
+              "version": "2026-10",
+              "title": "Kannada Wiktionary",
+              "description": "Kannada dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_kn_all_nopic_2026-10.zim",
+              "size_mb": 141
+            },
+            {
+              "id": "wikisource_kn_all_nopic",
+              "version": "2026-10",
+              "title": "Kannada Wikisource",
+              "description": "Literature and source texts in Kannada",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_kn_all_nopic_2026-10.zim",
+              "size_mb": 108
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-kn-comprehensive",
+          "description": "Adds Kannada Wikipedia with images.",
+          "includesTier": "lang-kn-standard",
+          "resources": [
+            {
+              "id": "wikipedia_kn_all_maxi",
+              "version": "2026-10",
+              "title": "Kannada Wikipedia (with images)",
+              "description": "Every Kannada Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_kn_all_maxi_2026-10.zim",
+              "size_mb": 724
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Odia (ଓଡ଼ିଆ)",
+      "slug": "lang-or",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Odia.",
+      "language": "or",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-or-essential",
+          "description": "Odia Wikipedia without images plus the Odia medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_or_all_nopic",
+              "version": "2026-10",
+              "title": "Odia Wikipedia (no images)",
+              "description": "Every Odia Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_or_all_nopic_2026-10.zim",
+              "size_mb": 102
+            },
+            {
+              "id": "wikipedia_or_medicine_maxi",
+              "version": "2026-12",
+              "title": "Odia Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Odia, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_or_medicine_maxi_2026-12.zim",
+              "size_mb": 49
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-or-standard",
+          "description": "Adds Odia dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-or-essential",
+          "resources": [
+            {
+              "id": "phet_or_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Odia)",
+              "description": "Interactive physics, chemistry and maths simulations in Odia",
+              "url": "https://download.kiwix.org/zim/phet/phet_or_all_2026-11.zim",
+              "size_mb": 15
+            },
+            {
+              "id": "wiktionary_or_all_nopic",
+              "version": "2026-10",
+              "title": "Odia Wiktionary",
+              "description": "Odia dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_or_all_nopic_2026-10.zim",
+              "size_mb": 85
+            },
+            {
+              "id": "wikisource_or_all_nopic",
+              "version": "2026-10",
+              "title": "Odia Wikisource",
+              "description": "Literature and source texts in Odia",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_or_all_nopic_2026-10.zim",
+              "size_mb": 10
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-or-comprehensive",
+          "description": "Adds Odia Wikipedia with images.",
+          "includesTier": "lang-or-standard",
+          "resources": [
+            {
+              "id": "wikipedia_or_all_maxi",
+              "version": "2026-10",
+              "title": "Odia Wikipedia (with images)",
+              "description": "Every Odia Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_or_all_maxi_2026-10.zim",
+              "size_mb": 252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Malayalam (മലയാളം)",
+      "slug": "lang-ml",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Malayalam.",
+      "language": "ml",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-ml-essential",
+          "description": "Malayalam Wikipedia without images plus the Malayalam medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_ml_all_nopic",
+              "version": "2026-10",
+              "title": "Malayalam Wikipedia (no images)",
+              "description": "Every Malayalam Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ml_all_nopic_2026-10.zim",
+              "size_mb": 590
+            },
+            {
+              "id": "wikipedia_ml_medicine_maxi",
+              "version": "2026-10",
+              "title": "Malayalam Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Malayalam, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ml_medicine_maxi_2026-10.zim",
+              "size_mb": 64
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-ml-standard",
+          "description": "Adds Malayalam dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-ml-essential",
+          "resources": [
+            {
+              "id": "phet_ml_all",
+              "version": "2026-11",
+              "title": "PhET Science Simulations (Malayalam)",
+              "description": "Interactive physics, chemistry and maths simulations in Malayalam",
+              "url": "https://download.kiwix.org/zim/phet/phet_ml_all_2026-11.zim",
+              "size_mb": 15
+            },
+            {
+              "id": "wiktionary_ml_all_nopic",
+              "version": "2026-10",
+              "title": "Malayalam Wiktionary",
+              "description": "Malayalam dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_ml_all_nopic_2026-10.zim",
+              "size_mb": 69
+            },
+            {
+              "id": "wikibooks_ml_all_maxi",
+              "version": "2026-10",
+              "title": "Malayalam Wikibooks",
+              "description": "Open textbooks in Malayalam",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_ml_all_maxi_2026-10.zim",
+              "size_mb": 4
+            },
+            {
+              "id": "wikisource_ml_all_nopic",
+              "version": "2026-10",
+              "title": "Malayalam Wikisource",
+              "description": "Literature and source texts in Malayalam",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_ml_all_nopic_2026-10.zim",
+              "size_mb": 141
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-ml-comprehensive",
+          "description": "Adds Malayalam Wikipedia with images.",
+          "includesTier": "lang-ml-standard",
+          "resources": [
+            {
+              "id": "wikipedia_ml_all_maxi",
+              "version": "2026-10",
+              "title": "Malayalam Wikipedia (with images)",
+              "description": "Every Malayalam Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_ml_all_maxi_2026-10.zim",
+              "size_mb": 1516
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Punjabi (ਪੰਜਾਬੀ)",
+      "slug": "lang-pa",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Punjabi.",
+      "language": "pa",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-pa-essential",
+          "description": "Punjabi Wikipedia without images plus the Punjabi medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_pa_all_nopic",
+              "version": "2026-10",
+              "title": "Punjabi Wikipedia (no images)",
+              "description": "Every Punjabi Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_pa_all_nopic_2026-10.zim",
+              "size_mb": 236
+            },
+            {
+              "id": "wikipedia_pa_medicine_maxi",
+              "version": "2026-10",
+              "title": "Punjabi Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Punjabi, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_pa_medicine_maxi_2026-10.zim",
+              "size_mb": 14
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-pa-standard",
+          "description": "Adds Punjabi dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-pa-essential",
+          "resources": [
+            {
+              "id": "wiktionary_pa_all_nopic",
+              "version": "2026-10",
+              "title": "Punjabi Wiktionary",
+              "description": "Punjabi dictionary",
+              "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_pa_all_nopic_2026-10.zim",
+              "size_mb": 10
+            },
+            {
+              "id": "wikibooks_pa_all_maxi",
+              "version": "2026-10",
+              "title": "Punjabi Wikibooks",
+              "description": "Open textbooks in Punjabi",
+              "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_pa_all_maxi_2026-10.zim",
+              "size_mb": 3
+            },
+            {
+              "id": "wikisource_pa_all_nopic",
+              "version": "2026-10",
+              "title": "Punjabi Wikisource",
+              "description": "Literature and source texts in Punjabi",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_pa_all_nopic_2026-10.zim",
+              "size_mb": 15
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-pa-comprehensive",
+          "description": "Adds Punjabi Wikipedia with images.",
+          "includesTier": "lang-pa-standard",
+          "resources": [
+            {
+              "id": "wikipedia_pa_all_maxi",
+              "version": "2026-10",
+              "title": "Punjabi Wikipedia (with images)",
+              "description": "Every Punjabi Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_pa_all_maxi_2026-10.zim",
+              "size_mb": 632
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assamese (অসমীয়া)",
+      "slug": "lang-as",
+      "icon": "IconBooks",
+      "description": "Wikipedia, medical encyclopedia and learning material in Assamese.",
+      "language": "as",
+      "tiers": [
+        {
+          "name": "Essential",
+          "slug": "lang-as-essential",
+          "description": "Assamese Wikipedia without images plus the Assamese medical encyclopedia. Start here.",
+          "recommended": true,
+          "resources": [
+            {
+              "id": "wikipedia_as_all_nopic",
+              "version": "2026-10",
+              "title": "Assamese Wikipedia (no images)",
+              "description": "Every Assamese Wikipedia article, text only",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_as_all_nopic_2026-10.zim",
+              "size_mb": 213
+            },
+            {
+              "id": "wikipedia_as_medicine_maxi",
+              "version": "2026-10",
+              "title": "Assamese Medical Encyclopedia",
+              "description": "Wikipedia medical articles in Assamese, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_as_medicine_maxi_2026-10.zim",
+              "size_mb": 14
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "slug": "lang-as-standard",
+          "description": "Adds Assamese dictionary, textbooks and science simulations where available.",
+          "includesTier": "lang-as-essential",
+          "resources": [
+            {
+              "id": "wikisource_as_all_nopic",
+              "version": "2026-10",
+              "title": "Assamese Wikisource",
+              "description": "Literature and source texts in Assamese",
+              "url": "https://download.kiwix.org/zim/wikisource/wikisource_as_all_nopic_2026-10.zim",
+              "size_mb": 39
+            }
+          ]
+        },
+        {
+          "name": "Comprehensive",
+          "slug": "lang-as-comprehensive",
+          "description": "Adds Assamese Wikipedia with images.",
+          "includesTier": "lang-as-standard",
+          "resources": [
+            {
+              "id": "wikipedia_as_all_maxi",
+              "version": "2026-10",
+              "title": "Assamese Wikipedia (with images)",
+              "description": "Every Assamese Wikipedia article, with images",
+              "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_as_all_maxi_2026-10.zim",
+              "size_mb": 513
             }
           ]
         }

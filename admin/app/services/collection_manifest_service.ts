@@ -39,12 +39,15 @@ const SPEC_URLS: Record<ManifestType, string> = {
 
 /**
  * NOMAD India: manifests listed here are read from the copy bundled with this
- * build instead of being fetched from upstream's GitHub. Upstream's maps.json
- * lists the 50 US states; ours is India-specific, and reading it locally also
- * means it cannot be silently replaced by an upstream change.
+ * build instead of being fetched from upstream's GitHub. Ours differ from
+ * upstream's (no US state maps; twelve Indian-language content categories), and
+ * reading them locally also means an upstream change cannot silently replace
+ * them. A manifest that is NOT listed here is still fetched from upstream, so
+ * editing its JSON in this repository has no effect.
  */
 const LOCAL_SPEC_FILES: Partial<Record<ManifestType, string>> = {
   maps: 'maps.json',
+  zim_categories: 'kiwix-categories.json',
 }
 
 async function readLocalSpec(filename: string): Promise<unknown> {

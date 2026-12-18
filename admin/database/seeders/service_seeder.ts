@@ -570,7 +570,7 @@ export default class ServiceSeeder extends BaseSeeder {
           // rather than a host port means this survives the library being
           // remapped.
           'KIWIX=http://nomad_kiwix_server:8080',
-          'TRANSLATE_LANGS=fr,es,de',
+          'TRANSLATE_LANGS=hi,bn,ta',
           'WORKERS=8',
         ],
       }),

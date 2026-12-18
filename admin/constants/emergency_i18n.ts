@@ -53,7 +53,6 @@ export const INDIA_LANGUAGES: IndiaLanguage[] = [
 /** English strings: the source of truth and the fallback for every language. */
 export const INDIA_STRINGS_EN: Record<string, string> = {
   title: 'Emergency Numbers',
-  tagline: 'These numbers work across India',
   language: 'Language',
   g_emergency: 'Emergency',
   g_health: 'Health',
@@ -87,7 +86,6 @@ export const INDIA_STRINGS_EN: Record<string, string> = {
 export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   hi: {
     title: 'आपातकालीन नंबर',
-    tagline: 'ये नंबर पूरे भारत में काम करते हैं',
     language: 'भाषा',
     g_emergency: 'आपातकाल',
     g_health: 'स्वास्थ्य',
@@ -119,7 +117,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   bn: {
     title: 'জরুরি নম্বর',
-    tagline: 'এই নম্বরগুলি সারা ভারতে কাজ করে',
     language: 'ভাষা',
     g_emergency: 'জরুরি অবস্থা',
     g_health: 'স্বাস্থ্য',
@@ -151,7 +148,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   mr: {
     title: 'आपत्कालीन क्रमांक',
-    tagline: 'हे क्रमांक संपूर्ण भारतात चालतात',
     language: 'भाषा',
     g_emergency: 'आपत्कालीन',
     g_health: 'आरोग्य',
@@ -183,7 +179,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   te: {
     title: 'అత్యవసర నంబర్లు',
-    tagline: 'ఈ నంబర్లు భారతదేశం అంతటా పనిచేస్తాయి',
     language: 'భాష',
     g_emergency: 'అత్యవసరం',
     g_health: 'ఆరోగ్యం',
@@ -215,7 +210,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   ta: {
     title: 'அவசர எண்கள்',
-    tagline: 'இந்த எண்கள் இந்தியா முழுவதும் செயல்படும்',
     language: 'மொழி',
     g_emergency: 'அவசரநிலை',
     g_health: 'உடல்நலம்',
@@ -247,7 +241,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   gu: {
     title: 'ઇમરજન્સી નંબરો',
-    tagline: 'આ નંબરો સમગ્ર ભારતમાં કામ કરે છે',
     language: 'ભાષા',
     g_emergency: 'કટોકટી',
     g_health: 'આરોગ્ય',
@@ -279,7 +272,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   ur: {
     title: 'ہنگامی نمبر',
-    tagline: 'یہ نمبر پورے بھارت میں کام کرتے ہیں',
     language: 'زبان',
     g_emergency: 'ہنگامی حالت',
     g_health: 'صحت',
@@ -311,7 +303,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   kn: {
     title: 'ತುರ್ತು ಸಂಖ್ಯೆಗಳು',
-    tagline: 'ಈ ಸಂಖ್ಯೆಗಳು ಭಾರತದಾದ್ಯಂತ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ',
     language: 'ಭಾಷೆ',
     g_emergency: 'ತುರ್ತು',
     g_health: 'ಆರೋಗ್ಯ',
@@ -343,7 +334,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   or: {
     title: 'ଜରୁରୀକାଳୀନ ନମ୍ବର',
-    tagline: 'ଏହି ନମ୍ବରଗୁଡ଼ିକ ସାରା ଭାରତରେ କାମ କରେ',
     language: 'ଭାଷା',
     g_emergency: 'ଜରୁରୀକାଳୀନ',
     g_health: 'ସ୍ୱାସ୍ଥ୍ୟ',
@@ -375,7 +365,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   ml: {
     title: 'അടിയന്തര നമ്പറുകൾ',
-    tagline: 'ഈ നമ്പറുകൾ ഇന്ത്യയിലുടനീളം പ്രവർത്തിക്കുന്നു',
     language: 'ഭാഷ',
     g_emergency: 'അടിയന്തരം',
     g_health: 'ആരോഗ്യം',
@@ -407,7 +396,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   pa: {
     title: 'ਐਮਰਜੈਂਸੀ ਨੰਬਰ',
-    tagline: 'ਇਹ ਨੰਬਰ ਪੂਰੇ ਭਾਰਤ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਨ',
     language: 'ਭਾਸ਼ਾ',
     g_emergency: 'ਐਮਰਜੈਂਸੀ',
     g_health: 'ਸਿਹਤ',
@@ -439,7 +427,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   as: {
     title: 'জৰুৰীকালীন নম্বৰ',
-    tagline: 'এই নম্বৰবোৰ সমগ্ৰ ভাৰতত কাম কৰে',
     language: 'ভাষা',
     g_emergency: 'জৰুৰীকালীন',
     g_health: 'স্বাস্থ্য',
@@ -471,7 +458,6 @@ export const INDIA_TRANSLATIONS: Record<string, Record<string, string>> = {
   },
   ne: {
     title: 'आपतकालीन नम्बरहरू',
-    tagline: 'यी नम्बरहरू भारतभर काम गर्छन्',
     language: 'भाषा',
     g_emergency: 'आपतकाल',
     g_health: 'स्वास्थ्य',

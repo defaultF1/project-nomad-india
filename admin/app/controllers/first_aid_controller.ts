@@ -43,7 +43,7 @@ export default class FirstAidController {
     return { success: true }
   }
 
-  /** GET /first-aid/manuals/:id.pdf — the downloaded PDF, shown in the browser. */
+  /** GET /first-aid/manuals/:id — the downloaded PDF, shown in the browser. */
   async file({ params, response }: HttpContext) {
     const path = await this.service.installedPath(String(params.id ?? ''))
     if (!path) {

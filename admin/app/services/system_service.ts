@@ -717,15 +717,27 @@ export class SystemService {
           NOMAD_RELEASES_API_URL,
           { headers: { Accept: 'application/vnd.github+json' }, timeout: 5000 }
         )
-        if (!response?.data?.length) throw new Error('No releases found')
-        latestVersion = response.data[0].tag_name.replace(/^v/, '').trim()
+        // NOMAD India: no releases published yet means there is nothing newer.
+        latestVersion = response?.data?.length
+          ? response.data[0].tag_name.replace(/^v/, '').trim()
+          : currentVersion.trim()
       } else {
+        // GitHub answers 404 for /releases/latest while a repository has no
+        // releases. For this fork that means "nothing newer", not a failure.
         const response = await axios.get(
           `${NOMAD_RELEASES_API_URL}/latest`,
-          { headers: { Accept: 'application/vnd.github+json' }, timeout: 5000 }
+          {
+            headers: { Accept: 'application/vnd.github+json' },
+            timeout: 5000,
+            validateStatus: (status) => (status >= 200 && status < 300) || status === 404,
+          }
         )
-        if (!response?.data?.tag_name) throw new Error('Invalid response from GitHub API')
-        latestVersion = response.data.tag_name.replace(/^v/, '').trim()
+        if (response.status === 404) {
+          latestVersion = currentVersion.trim()
+        } else {
+          if (!response?.data?.tag_name) throw new Error('Invalid response from GitHub API')
+          latestVersion = response.data.tag_name.replace(/^v/, '').trim()
+        }
       }
 
       logger.info(`Current version: ${currentVersion}, Latest version: ${latestVersion}`)

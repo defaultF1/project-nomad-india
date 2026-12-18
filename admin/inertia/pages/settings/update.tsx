@@ -460,8 +460,8 @@ export default function SystemUpdatePage(props: { system: Props }) {
             <div className="flex flex-col md:flex-row justify-between items-center p-8 gap-y-8 md:gap-y-0 gap-x-8">
               <div>
                 <h2 className="max-w-xl text-lg font-bold text-desert-green sm:text-xl lg:col-span-7">
-                  Want to stay updated with the latest from Project NOMAD? Subscribe to receive
-                  release notes directly to your inbox. Unsubscribe anytime.
+                  Want upstream Project NOMAD's release notes by email? This list is run by
+                  Crosstalk Solutions, not by NOMAD India. Unsubscribe anytime.
                 </h2>
               </div>
               <div className="flex flex-col">
@@ -487,8 +487,8 @@ export default function SystemUpdatePage(props: { system: Props }) {
                   </StyledButton>
                 </div>
                 <p className="mt-2 text-sm text-desert-stone-dark">
-                  We care about your privacy. Project NOMAD will never share your email with
-                  third parties or send you spam.
+                  Your email is sent to the upstream Project NOMAD service, which says it will
+                  never share it with third parties or send you spam.
                 </p>
               </div>
             </div>

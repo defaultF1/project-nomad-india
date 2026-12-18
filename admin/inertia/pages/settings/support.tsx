@@ -10,8 +10,9 @@ export default function SupportPage() {
         <main className="px-12 py-6 max-w-4xl">
           <h1 className="text-4xl font-semibold mb-4">Support the Project</h1>
           <p className="text-text-muted mb-10 text-lg">
-            Project NOMAD is 100% free and open source — no subscriptions, no paywalls, no catch.
-            If you'd like to help keep the project going, here are a few ways to show your support.
+            NOMAD India is free and open source — no subscriptions, no paywalls, no catch. The
+            links on this page support the upstream Project NOMAD team, whose work this is built
+            on.
           </p>
 
           {/* Ko-fi */}

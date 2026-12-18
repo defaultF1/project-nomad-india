@@ -1,5 +1,7 @@
 # Drug Reference
 
+> **These are United States labels.** Indian brand names are not included, and some medicines go by a different name (paracetamol is listed as acetaminophen, salbutamol as albuterol, adrenaline as epinephrine).
+
 The Drug Reference is an offline, searchable database of **FDA drug labels**, the official information that comes with over-the-counter and prescription medicines. Once it is installed you can look up a medicine by name, work backwards from a situation to the medicines that treat it, and put two labels side by side, all with no internet connection.
 
 It is an optional add-on. A fresh NOMAD does not have it until you choose to install it, because the dataset is large.

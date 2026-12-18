@@ -56,7 +56,7 @@ After that it depends entirely on what you download:
 - Full Wikipedia: ~95GB
 - Khan Academy courses: ~50GB
 - Medical references: ~500MB
-- US state maps: ~2-3GB each
+- India map: the size is shown in the Maps Manager before the download starts
 - AI models: 10-40GB depending on model
 
 Start with essentials and add more as needed.
@@ -305,7 +305,7 @@ sudo bash /opt/project-nomad/update_nomad.sh
 
 **Uninstall NOMAD:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Crosstalk-Solutions/project-nomad/refs/heads/main/install/uninstall_nomad.sh -o uninstall_nomad.sh
+curl -fsSL https://raw.githubusercontent.com/defaultF1/project-nomad-india/refs/heads/main/install/uninstall_nomad.sh -o uninstall_nomad.sh
 sudo bash uninstall_nomad.sh
 ```
 *Warning: This cannot be undone. All data will be deleted.*

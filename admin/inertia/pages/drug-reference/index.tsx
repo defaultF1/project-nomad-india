@@ -893,7 +893,9 @@ function PageHeader({ rowCount }: { rowCount: number }) {
       </div>
       <p className="text-sm opacity-70">
         Look up a medicine by name, or start from a symptom to find over-the-counter options — all from
-        offline FDA drug labels.
+        offline FDA drug labels. These are United States labels: brand names, strengths and what is
+        sold without a prescription differ in India, and some names differ (search acetaminophen for
+        paracetamol, albuterol for salbutamol, epinephrine for adrenaline).
       </p>
     </div>
   )

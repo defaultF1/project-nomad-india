@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest released version of Project NOMAD receives security fixes. If
+Only the latest released version of NOMAD India receives security fixes. If
 you are running an older release, please update before reporting an issue.
 
 ## Reporting a Vulnerability
@@ -11,15 +11,15 @@ you are running an older release, please update before reporting an issue.
 
 Report it privately using GitHub's built-in reporting form:
 
-1. Go to the [Security tab](https://github.com/Crosstalk-Solutions/project-nomad/security)
+1. Go to the [Security tab](https://github.com/defaultF1/project-nomad-india/security)
 2. Click **Report a vulnerability**
 
 This creates a private advisory that only the maintainers can see. It stays
 private until a fix is available and we choose to publish it.
 
-If you cannot use that form for any reason, email
-**chris@crosstalksolutions.com** instead. Please do not include exploit details
-in a Discord message or a public issue.
+If you cannot use that form for any reason, open a public issue that says only
+that you have a security report and asks for a private contact. Please do not
+include exploit details in a public issue.
 
 ### What to include
 

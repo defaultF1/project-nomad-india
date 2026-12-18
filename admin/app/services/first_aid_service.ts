@@ -12,6 +12,8 @@ import type { FirstAidManualStatus } from '../../types/first_aid.js'
 
 interface InFlight {
   percent: number
+  /** Lets remove() stop a download that is still running. */
+  abort: AbortController
 }
 
 const PDF_MIME_TYPES = ['application/pdf', 'application/octet-stream']
@@ -24,7 +26,9 @@ const PDF_MAGIC = '%PDF-'
  *
  * Progress and errors are kept in memory (module scope, so every controller
  * instance sees the same view). A restart mid-download simply shows the manual
- * as not installed again; the partial `.tmp` file lets the retry resume.
+ * as not installed again. The next attempt resumes the partial file only when
+ * the publisher's server supports range requests; the Indian Red Cross host
+ * does not, so those two start again from the beginning.
  */
 const inFlight = new Map<string, InFlight>()
 const lastError = new Map<string, string>()
@@ -82,12 +86,15 @@ export class FirstAidService {
     if (!manual) return false
     if (inFlight.has(id)) return true
 
-    inFlight.set(id, { percent: 0 })
+    const abort = new AbortController()
+    inFlight.set(id, { percent: 0, abort })
     lastError.delete(id)
 
     // Deliberately not awaited: the request returns at once and the page polls.
-    void this.download(manual)
+    void this.download(manual, abort.signal)
       .catch((error: unknown) => {
+        // remove() cancelled it: that is not a failure to report.
+        if (abort.signal.aborted) return
         const message = error instanceof Error ? error.message : String(error)
         logger.error(`[FirstAidService] Download failed for ${id}: ${message}`)
         lastError.set(
@@ -96,20 +103,27 @@ export class FirstAidService {
         )
       })
       .finally(() => {
-        inFlight.delete(id)
+        // Only clear our own entry: a new download may have started meanwhile.
+        if (inFlight.get(id)?.abort === abort) inFlight.delete(id)
       })
 
     return true
   }
 
-  private async download(manual: FirstAidManual): Promise<void> {
+  /** Where a download is staged before it is checked and renamed into place. */
+  private stagingPath(id: string): string {
+    return `${this.filePath(id)}.download`
+  }
+
+  private async download(manual: FirstAidManual, signal: AbortSignal): Promise<void> {
     await ensureDirectoryExists(this.storageDir)
     const finalPath = this.filePath(manual.id)
     // Download beside the final name so a file that fails the PDF check below
     // is never visible as an installed manual.
-    const stagingPath = `${finalPath}.download`
+    const stagingPath = this.stagingPath(manual.id)
 
     await doResumableDownloadWithRetry({
+      signal,
       url: manual.url,
       filepath: stagingPath,
       timeout: 30000,
@@ -147,10 +161,22 @@ export class FirstAidService {
     }
   }
 
-  /** Remove a downloaded manual. Returns false when the id is unknown. */
+  /**
+   * Remove a manual, stopping its download if one is running and deleting any
+   * partial files. Returns false when the id is unknown.
+   */
   async remove(id: string): Promise<boolean> {
     if (!findFirstAidManual(id)) return false
-    await deleteFileIfExists(this.filePath(id))
+    const active = inFlight.get(id)
+    if (active) {
+      active.abort.abort()
+      inFlight.delete(id)
+    }
+    const staging = this.stagingPath(id)
+    // `.tmp` is where the download helper keeps the bytes received so far.
+    for (const path of [this.filePath(id), staging, `${staging}.tmp`]) {
+      await deleteFileIfExists(path)
+    }
     lastError.delete(id)
     return true
   }

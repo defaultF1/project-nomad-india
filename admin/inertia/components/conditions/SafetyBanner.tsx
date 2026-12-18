@@ -30,7 +30,7 @@ export default function SafetyBanner() {
             </li>
             <li>
               In an emergency, or if symptoms are severe or worsening,{' '}
-              <strong>contact a medical professional or call emergency services</strong>.
+              <strong>contact a medical professional or call emergency services (112, or 108 for an ambulance)</strong>.
             </li>
           </ul>
         </div>

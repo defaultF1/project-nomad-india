@@ -3,7 +3,9 @@
  *
  * Only numbers confirmed against an official or parliamentary source are
  * listed here; `source` records where each one was checked. Numbers that could
- * not be confirmed (for example 1078, 1073, 1097) are deliberately left out.
+ * not be confirmed (for example 1078, 1073) or that differ from state to state
+ * (1070, 1077, 1091, 104) are deliberately left out. 112 works in every state
+ * and union territory; several helplines do not, and their notes say so.
  * Re-verify this list before every release: helplines are merged and renumbered
  * from time to time (182 was folded into 139, KIRAN into 14416).
  *
@@ -80,7 +82,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'emergency',
     label: 'Ambulance',
     note: 'Emergency and trauma care. Available in most states.',
-    source: 'https://eparlib.sansad.in/bitstream/123456789/2995114/1/AU3368_6xS0Z8.pdf',
+    source: 'https://sansad.in/getFile/loksabhaquestions/annex/185/AU3368_6xS0Z8.pdf?source=pqals',
   },
   {
     labelKey: 'maternal',
@@ -88,8 +90,8 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     dial: '102',
     group: 'health',
     label: 'Pregnancy and infant ambulance',
-    note: 'Free transport for pregnant women and sick infants. Available in most states.',
-    source: 'https://eparlib.sansad.in/bitstream/123456789/2995114/1/AU3368_6xS0Z8.pdf',
+    note: 'Patient transport, mainly for pregnant women and children. Available in most states.',
+    source: 'https://sansad.in/getFile/loksabhaquestions/annex/185/AU3368_6xS0Z8.pdf?source=pqals',
   },
   {
     labelKey: 'mental',
@@ -98,7 +100,8 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'health',
     label: 'Mental health support',
     note: 'Tele-MANAS, 24 hours, 20 languages.',
-    source: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2199421',
+    source:
+      'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241013415701.pdf',
   },
   {
     labelKey: 'poison',
@@ -115,7 +118,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     dial: '1098',
     group: 'safety',
     label: 'Child helpline',
-    source: 'https://eparlib.sansad.in/bitstream/123456789/3019393/1/AU1053_iVvXp2.pdf',
+    source: 'https://sansad.in/getFile/loksabhaquestions/annex/186/AU1053_iVvXp2.pdf?source=pqals',
   },
   {
     labelKey: 'women',
@@ -123,6 +126,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     dial: '181',
     group: 'safety',
     label: 'Women helpline',
+    note: '24 hours. Runs in most states; if it does not connect, dial 112.',
     source: 'https://www.myscheme.gov.in/schemes/whl-181',
   },
   {
@@ -131,7 +135,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     dial: '14567',
     group: 'safety',
     label: 'Senior citizens helpline',
-    note: 'Elderline, 8 am to 8 pm.',
+    note: 'Elderline, 8 am to 8 pm every day. Available in most states.',
     source: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1759358',
   },
   {
@@ -141,7 +145,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'safety',
     label: 'Cyber fraud',
     note: 'Report online financial fraud as soon as it happens.',
-    source: 'https://www.mha.gov.in/MHA1/Par2017/pdfs/par2022-pdfs/RS06042022/3908.pdf',
+    source: 'https://i4c.mha.gov.in/',
   },
   {
     labelKey: 'rail',
@@ -150,7 +154,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'travel',
     label: 'Railway help',
     note: 'Rail Madad: security, medical and enquiries.',
-    source: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1703201',
+    source: 'https://railmadad.indianrailways.gov.in/madad/final/home.jsp',
   },
   {
     labelKey: 'highway',
@@ -159,7 +163,8 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'travel',
     label: 'National highway emergency',
     note: '24 hours, on national highways.',
-    source: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2310140',
+    source:
+      'https://newsonair.gov.in/nhai-to-upgrade-1033-national-highway-helpline-with-advanced-technology/',
   },
   {
     labelKey: 'sea',
@@ -186,7 +191,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'help',
     label: 'LPG gas leak',
     note: '24 hours, for Indane, Bharatgas and HP Gas cylinders.',
-    source: 'https://iocl.com/NewsDetails/38028',
+    source: 'https://hindustanpetroleum.com/pages/Complaints-and-Feedback',
   },
   {
     labelKey: 'farmer',
@@ -211,6 +216,7 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     dial: '1915',
     group: 'help',
     label: 'Consumer helpline',
+    note: '8 am to 8 pm, closed on national holidays. Also 1800-11-4000.',
     source: 'https://www.consumerhelpline.gov.in',
   },
 ]

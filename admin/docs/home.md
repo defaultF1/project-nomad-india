@@ -37,6 +37,16 @@ Navigate and explore maps without an internet connection. Download regions you n
 
 **[Open Maps →](/maps)**
 
+### Emergency Numbers
+Indian emergency numbers and helplines in 22 languages. Works with no internet.
+
+**[Open Emergency Numbers →](/emergency)**
+
+### First Aid Manuals
+Download the Indian First Aid Manual and the national snakebite guideline once, then read them offline.
+
+**[Open First Aid Manuals →](/first-aid)**
+
 ### Benchmark Your Hardware
 Run a System Benchmark to see how your hardware performs and compare your NOMAD Score with the community leaderboard.
 

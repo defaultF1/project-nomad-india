@@ -1,5 +1,7 @@
 import * as assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import {
   EMERGENCY_GROUP_ORDER,
@@ -29,6 +31,7 @@ test('every emergency number is dialable, grouped, sourced and has an English la
     assert.equal(keys.has(entry.labelKey), false, `${entry.labelKey} is unique`)
     keys.add(entry.labelKey)
   }
+  assert.equal(EMERGENCY_NUMBERS_IN.length, 19)
 })
 
 test('the core numbers are the ones India actually uses', () => {
@@ -41,9 +44,20 @@ test('the core numbers are the ones India actually uses', () => {
   assert.equal(byKey.maternal, '102')
 })
 
+test('helplines that do not run in every state say so', () => {
+  // 112 is the only one that is truly nationwide; these four are state-run.
+  for (const key of ['ambulance', 'maternal', 'women', 'senior']) {
+    const entry = EMERGENCY_NUMBERS_IN.find((e) => e.labelKey === key)!
+    assert.match(entry.note ?? '', /most states/, `${key} note`)
+  }
+  // No translated string may promise nationwide coverage for all of them.
+  assert.equal('tagline' in INDIA_STRINGS_EN, false)
+})
+
 test('English plus all 22 scheduled languages are offered', () => {
   assert.equal(INDIA_LANGUAGES.length, 23)
   assert.equal(new Set(INDIA_LANGUAGES.map((l) => l.code)).size, 23)
+  assert.equal(INDIA_LANGUAGES.filter((l) => l.code !== 'en' && l.complete).length, 13)
   for (const lang of INDIA_LANGUAGES) {
     if (lang.code === 'en') continue
     assert.ok(INDIA_TRANSLATIONS[lang.code], `${lang.english} has translations`)
@@ -79,4 +93,34 @@ test('first aid manuals point at publisher servers and are not bundled', () => {
     assert.equal(findFirstAidManual(manual.id), manual)
   }
   assert.equal(findFirstAidManual('../../etc/passwd'), undefined)
+})
+
+test('Indian-language library categories are well formed', () => {
+  const spec = JSON.parse(
+    readFileSync(join(process.cwd(), '..', 'collections', 'kiwix-categories.json'), 'utf8')
+  )
+  const indian = spec.categories.filter((c: any) => c.slug.startsWith('lang-'))
+  assert.equal(indian.length, 12)
+
+  const tierSlugs = new Set<string>(
+    spec.categories.flatMap((c: any) => c.tiers.map((tier: any) => tier.slug))
+  )
+  for (const category of indian) {
+    assert.match(category.language, /^[a-z]{2}$/)
+    assert.equal(category.tiers.filter((tier: any) => tier.recommended).length, 1)
+    for (const tier of category.tiers) {
+      if (tier.includesTier) assert.ok(tierSlugs.has(tier.includesTier), tier.includesTier)
+      assert.ok(tier.resources.length >= 1, `${tier.slug} has resources`)
+      for (const resource of tier.resources) {
+        // The app recognises an installed file only as <id>_<YYYY-MM>.zim.
+        assert.match(resource.version, /^\d{4}-\d{2}$/, resource.id)
+        assert.ok(
+          resource.url.endsWith(`/${resource.id}_${resource.version}.zim`),
+          `${resource.id} url matches its id and version`
+        )
+        assert.match(resource.url, /^https:\/\/download\.kiwix\.org\/zim\//)
+        assert.ok(resource.size_mb > 0)
+      }
+    }
+  }
 })
