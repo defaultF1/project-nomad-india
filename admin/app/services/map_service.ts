@@ -17,6 +17,7 @@ import { join, resolve, sep } from 'path'
 import urlJoin from 'url-join'
 import { RunDownloadJob } from '#jobs/run_download_job'
 import { RunExtractPmtilesJob } from '#jobs/run_extract_pmtiles_job'
+import { applyIndiaBoundaryView, INDIA_BOUNDARY_GEOJSON_PATH } from '../utils/india_map_view.js'
 import logger from '@adonisjs/core/services/logger'
 import { assertNotPrivateUrl } from '#validators/common'
 import InstalledResource from '#models/installed_resource'
@@ -384,7 +385,10 @@ export class MapService implements IMapService {
       urlJoin(baseUrl, 'fonts/{fontstack}/{range}.pbf')
     )
 
-    return styles
+    // NOMAD India: swap contested border lines for the ones India recognises.
+    // The overlay file is a static asset, so it is served from the site root.
+    const indiaBoundariesUrl = new URL(INDIA_BOUNDARY_GEOJSON_PATH, baseUrl).toString()
+    return applyIndiaBoundaryView(styles, indiaBoundariesUrl)
   }
 
   async listCuratedCollections(): Promise<CollectionWithStatus[]> {

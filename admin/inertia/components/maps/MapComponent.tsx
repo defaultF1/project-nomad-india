@@ -43,7 +43,8 @@ type MapLocationParams = {
 }
 
 const SAVED_MAP_VIEW_KEY = 'nomad:map-view'
-const DEFAULT_MAP_VIEW = { longitude: -101, latitude: 40, zoom: 3.5 }
+// NOMAD India: open on India rather than the United States.
+const DEFAULT_MAP_VIEW = { longitude: 80, latitude: 22.5, zoom: 3.8 }
 
 type SavedMapView = { longitude: number; latitude: number; zoom: number }
 

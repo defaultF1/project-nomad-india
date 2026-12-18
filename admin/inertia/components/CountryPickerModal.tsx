@@ -32,6 +32,8 @@ export type CountryPickerModalProps = Omit<
   onDownloadStart?: () => void
   /** Filenames of pmtiles already on disk; used to badge already-installed countries. */
   installedFilenames?: string[]
+  /** Countries ticked when the picker opens (NOMAD India opens it with India selected). */
+  initialSelected?: CountryCode[]
 }
 
 // Single-country extracts use the slug `{iso2 lowercase}_{dateSlug}_z{maxzoom}.pmtiles`,
@@ -44,9 +46,10 @@ const SINGLE_COUNTRY_FILENAME_RE = /^([a-z]{2})_[\w-]+_z\d+\.pmtiles$/
 const CountryPickerModal: React.FC<CountryPickerModalProps> = ({
   onDownloadStart,
   installedFilenames = [],
+  initialSelected = [],
   ...modalProps
 }) => {
-  const [selected, setSelected] = useState<Set<CountryCode>>(new Set())
+  const [selected, setSelected] = useState<Set<CountryCode>>(() => new Set(initialSelected))
   const [search, setSearch] = useState('')
   const [maxzoom, setMaxzoom] = useState<number>(EXTRACT_DEFAULT_MAX_ZOOM)
   const [preflight, setPreflight] = useState<MapExtractPreflight | null>(null)

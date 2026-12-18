@@ -17,6 +17,7 @@ import BenchmarkResult from '#models/benchmark_result'
 import { BenchmarkType, RunBenchmarkResponse, SubmitBenchmarkResponse, UpdateBuilderTagResponse } from '../../types/benchmark'
 import type { CreateMapMarkerPayload, MapMarkerResponse, UpdateMapMarkerPayload } from '../../types/maps'
 import type { ChatSource } from '../../types/chat'
+import type { FirstAidManualStatus } from '../../types/first_aid'
 import { chatStreamErrorMessage } from './chat_stream.js'
 
 type OllamaChatRequestWithImages = OllamaChatRequest & { images?: File[] }
@@ -709,6 +710,33 @@ class API {
         filename: string
         jobId?: string
       }>('/maps/download-global-map')
+      return response.data
+    })()
+  }
+
+  async listFirstAidManuals() {
+    return catchInternal(async () => {
+      const response = await this.client.get<{ manuals: FirstAidManualStatus[] }>(
+        '/first-aid/manuals'
+      )
+      return response.data.manuals
+    })()
+  }
+
+  async downloadFirstAidManual(id: string) {
+    return catchInternal(async () => {
+      const response = await this.client.post<{ success: boolean }>(
+        `/first-aid/manuals/${encodeURIComponent(id)}/download`
+      )
+      return response.data
+    })()
+  }
+
+  async removeFirstAidManual(id: string) {
+    return catchInternal(async () => {
+      const response = await this.client.delete<{ success: boolean }>(
+        `/first-aid/manuals/${encodeURIComponent(id)}`
+      )
       return response.data
     })()
   }

@@ -3,6 +3,7 @@ import vine from '@vinejs/vine'
 import logger from '@adonisjs/core/services/logger'
 import { DateTime } from 'luxon'
 import { join } from 'path'
+import { readFile } from 'node:fs/promises'
 import CollectionManifest from '#models/collection_manifest'
 import InstalledResource from '#models/installed_resource'
 import WikipediaSelection from '#models/wikipedia_selection'
@@ -36,6 +37,32 @@ const SPEC_URLS: Record<ManifestType, string> = {
   creator_packs: 'https://raw.githubusercontent.com/Crosstalk-Solutions/project-nomad/refs/heads/main/collections/creator-packs.json',
 }
 
+/**
+ * NOMAD India: manifests listed here are read from the copy bundled with this
+ * build instead of being fetched from upstream's GitHub. Upstream's maps.json
+ * lists the 50 US states; ours is India-specific, and reading it locally also
+ * means it cannot be silently replaced by an upstream change.
+ */
+const LOCAL_SPEC_FILES: Partial<Record<ManifestType, string>> = {
+  maps: 'maps.json',
+}
+
+async function readLocalSpec(filename: string): Promise<unknown> {
+  // Production image: /app/collections. Development (run from admin/): ../collections.
+  const candidates = [
+    join(process.cwd(), 'collections', filename),
+    join(process.cwd(), '..', 'collections', filename),
+  ]
+  for (const candidate of candidates) {
+    try {
+      return JSON.parse(await readFile(candidate, 'utf8'))
+    } catch (error: any) {
+      if (error?.code !== 'ENOENT') throw error
+    }
+  }
+  throw new Error(`Bundled manifest ${filename} not found (looked in ${candidates.join(', ')})`)
+}
+
 const VALIDATORS: Record<ManifestType, any> = {
   zim_categories: zimCategoriesSpecSchema,
   maps: mapsSpecSchema,
@@ -50,11 +77,14 @@ export class CollectionManifestService {
 
   async fetchAndCacheSpec(type: ManifestType): Promise<boolean> {
     try {
-      const response = await axios.get(SPEC_URLS[type], { timeout: 15000 })
+      const localFile = LOCAL_SPEC_FILES[type]
+      const data = localFile
+        ? await readLocalSpec(localFile)
+        : (await axios.get(SPEC_URLS[type], { timeout: 15000 })).data
 
       const validated = await vine.validate({
         schema: VALIDATORS[type],
-        data: response.data,
+        data,
       })
 
       const existing = await CollectionManifest.find(type)

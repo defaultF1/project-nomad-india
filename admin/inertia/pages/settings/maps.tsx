@@ -15,6 +15,7 @@ import StyledSectionHeader from '~/components/StyledSectionHeader'
 import CuratedCollectionCard from '~/components/CuratedCollectionCard'
 import CountryPickerModal from '~/components/CountryPickerModal'
 import type { CollectionWithStatus } from '../../../types/collections'
+import type { CountryCode } from '../../../types/maps'
 import ActiveDownloads from '~/components/ActiveDownloads'
 import Alert from '~/components/Alert'
 import { formatBytes } from '~/lib/util'
@@ -251,9 +252,10 @@ export default function MapsManager(props: {
     )
   }
 
-  function openCountryPickerModal() {
+  function openCountryPickerModal(initialSelected: CountryCode[] = []) {
     openModal(
       <CountryPickerModal
+        initialSelected={initialSelected}
         onCancel={closeAllModals}
         installedFilenames={(props.maps.regionFiles ?? []).map((f) => f.name)}
         onDownloadStart={() => {
@@ -374,6 +376,20 @@ export default function MapsManager(props: {
             />
           )}
           <Alert
+            title="India map"
+            message="Download the map of India for offline use. The picker opens with India selected and shows the download size before anything starts; lower the detail level there for a smaller file."
+            type="info-inverted"
+            variant="bordered"
+            className="mt-8"
+            icon="IconMap"
+            buttonProps={{
+              variant: 'primary',
+              children: 'Download India Map',
+              icon: 'IconDownload',
+              onClick: () => openCountryPickerModal(['IN']),
+            }}
+          />
+          <Alert
             title="Download by country or region"
             message="Pick the countries you actually need — from a single country to a whole continent — and we'll pull just those tiles from the global Protomaps archive. Much smaller than the full 125 GB global map."
             type="info-inverted"
@@ -384,7 +400,7 @@ export default function MapsManager(props: {
               variant: 'primary',
               children: 'Choose Countries',
               icon: 'IconMap2',
-              onClick: openCountryPickerModal,
+              onClick: () => openCountryPickerModal(),
             }}
           />
 
@@ -407,7 +423,9 @@ export default function MapsManager(props: {
               />
             ))}
             {curatedCollections && curatedCollections.length === 0 && (
-              <p className="text-text-muted">No curated collections available.</p>
+              <p className="text-text-muted">
+                No pre-built regions yet. Use Download India Map above, or choose countries.
+              </p>
             )}
           </div>
           <div className="mt-12 mb-6 flex items-center justify-between">

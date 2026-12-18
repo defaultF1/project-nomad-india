@@ -907,7 +907,10 @@ export default function EasySetupWizard(props: {
         </div>
       ) : (
         <div className="text-center py-12">
-          <p className="text-text-secondary text-lg">No map collections available at this time.</p>
+          <p className="text-text-secondary text-lg">
+            India's map is downloaded from the Maps Manager after setup: open Settings, then Maps,
+            and choose Download India Map.
+          </p>
         </div>
       )}
     </div>

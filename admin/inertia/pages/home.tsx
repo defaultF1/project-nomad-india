@@ -1,8 +1,10 @@
 import {
   IconBolt,
   IconBox,
+  IconFirstAidKit,
   IconHelp,
   IconMapRoute,
+  IconPhoneCall,
   IconPill,
   IconSettings,
   IconWifiOff,
@@ -27,6 +29,30 @@ import LinkTileModal from '~/components/LinkTileModal'
 import { IconPlus, IconPencil, IconTrash, IconExternalLink } from '@tabler/icons-react'
 import { useState } from 'react'
 import { linkTileColor } from '../../constants/link_tile_colors'
+
+// NOMAD India: always-available safety tiles, sorted ahead of everything else.
+// Emergency Numbers is a static page; First Aid Manuals downloads on request.
+const EMERGENCY_ITEM = {
+  label: 'Emergency Numbers',
+  to: '/emergency',
+  target: '',
+  description: 'Indian emergency numbers and helplines, in 22 languages',
+  icon: <IconPhoneCall size={48} />,
+  installed: true,
+  displayOrder: 0,
+  poweredBy: null,
+}
+
+const FIRST_AID_ITEM = {
+  label: 'First Aid Manuals',
+  to: '/first-aid',
+  target: '',
+  description: 'Indian First Aid Manual and snakebite guidelines, readable offline',
+  icon: <IconFirstAidKit size={48} />,
+  installed: true,
+  displayOrder: 1,
+  poweredBy: null,
+}
 
 // Maps is a Core Capability (display_order: 4)
 const MAPS_ITEM = {
@@ -206,6 +232,9 @@ export default function Home(props: {
         linkTile: service,
       })
     })
+
+  // NOMAD India safety tiles
+  items.push(EMERGENCY_ITEM, FIRST_AID_ITEM)
 
   // Add Maps as a Core Capability
   items.push(MAPS_ITEM)

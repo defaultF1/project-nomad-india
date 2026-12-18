@@ -60,7 +60,10 @@ export const mapsSpecSchema = vine.object({
       language: vine.string().minLength(2).maxLength(5),
       resources: vine.array(specResourceValidator).minLength(1),
     })
-  ).minLength(1),
+  ),
+  // NOMAD India: no minLength on `collections`. The bundled maps.json ships
+  // empty because India's map is extracted on-device from the country picker
+  // rather than downloaded as pre-built regional files.
 })
 
 // ---- Wikipedia spec (versioned) ----

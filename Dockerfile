@@ -73,14 +73,14 @@ RUN set -eux; \
     /usr/local/bin/pmtiles version
 
 # Labels
-LABEL org.opencontainers.image.title="Project NOMAD" \
-      org.opencontainers.image.description="The Project NOMAD Official Docker image" \
+LABEL org.opencontainers.image.title="NOMAD India" \
+      org.opencontainers.image.description="NOMAD India, an Indian edition built on Project NOMAD by Crosstalk Solutions" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Crosstalk Solutions, LLC" \
-      org.opencontainers.image.documentation="https://github.com/CrosstalkSolutions/project-nomad/blob/main/README.md" \
-      org.opencontainers.image.source="https://github.com/CrosstalkSolutions/project-nomad" \
+      org.opencontainers.image.documentation="https://github.com/defaultF1/project-nomad-india/blob/main/README.md" \
+      org.opencontainers.image.source="https://github.com/defaultF1/project-nomad-india" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 ENV NODE_ENV=production
@@ -102,6 +102,10 @@ COPY --from=build /app/build /app
 # single source of truth (previously copied root package.json, which drifted
 # from the tag when semantic-release did not commit the bump back).
 RUN echo "{\"version\":\"${VERSION}\"}" > /app/version.json
+
+# NOMAD India: the maps manifest is read from the image, not fetched from upstream
+# (see LOCAL_SPEC_FILES in app/services/collection_manifest_service.ts)
+COPY collections/maps.json /app/collections/maps.json
 
 # Copy docs and README for access within the container
 COPY admin/docs /app/docs

@@ -18,7 +18,10 @@ x-logging: &default-logging
 
 services:
   admin:
-    image: ghcr.io/crosstalk-solutions/project-nomad:latest
+    # NOMAD India: this fork's own image, built by .github/workflows/build-primary-image.yml.
+    # The updater and disk-collector sidecars further down are unchanged from upstream, so they
+    # still use Crosstalk Solutions' published images.
+    image: ghcr.io/defaultf1/project-nomad-india:latest
     pull_policy: always
     container_name: nomad_admin
     logging: *default-logging

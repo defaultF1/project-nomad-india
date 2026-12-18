@@ -13,6 +13,7 @@ import DocsController from '#controllers/docs_controller'
 import DrugReferenceController from '#controllers/drug_reference_controller'
 import DownloadsController from '#controllers/downloads_controller'
 import EasySetupController from '#controllers/easy_setup_controller'
+import FirstAidController from '#controllers/first_aid_controller'
 import HomeController from '#controllers/home_controller'
 import MapsController from '#controllers/maps_controller'
 import NomadMdController from '#controllers/nomad_md_controller'
@@ -101,6 +102,30 @@ router.on('/about').renderInertia('about')
 router.get('/chat', [ChatsController, 'inertia'])
 router.get('/maps', [MapsController, 'index'])
 router.get('/supply-depot', [SupplyDepotController, 'index'])
+
+// ---- NOMAD India ----
+// Emergency Numbers is a static page (numbers ship in the bundle, so it works with
+// no internet and no database). First Aid Manuals downloads copyrighted PDFs from
+// their publishers onto this device on request; ids come from a fixed list.
+router.on('/emergency').renderInertia('emergency')
+router.get('/first-aid', [FirstAidController, 'index'])
+router.get('/first-aid/manuals/:id', [FirstAidController, 'file'])
+router
+  .group(() => {
+    documented(router.get('/manuals', [FirstAidController, 'list']), {
+      summary: 'List first aid manuals and their download state',
+      tags: ['first-aid'],
+    })
+    documented(router.post('/manuals/:id/download', [FirstAidController, 'download']), {
+      summary: 'Download a first aid manual from its publisher',
+      tags: ['first-aid'],
+    })
+    documented(router.delete('/manuals/:id', [FirstAidController, 'remove']), {
+      summary: 'Remove a downloaded first aid manual',
+      tags: ['first-aid'],
+    })
+  })
+  .prefix('/api/first-aid')
 router.on('/knowledge-base').redirectToPath('/chat?knowledge_base=true') // redirect for legacy knowledge-base links
 
 router.get('/easy-setup', [EasySetupController, 'index'])

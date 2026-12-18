@@ -1,3 +1,41 @@
+# NOMAD India (working name)
+
+An Indian edition built on [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad) by Crosstalk Solutions, used under the Apache License 2.0. Everything upstream offers is still here; this fork adds and changes the parts that were specific to the United States.
+
+## What is different from upstream
+
+| Area | Change | Where |
+|---|---|---|
+| Emergency numbers | New home-screen page with 19 verified Indian emergency numbers and helplines (112, 100, 101, 108 and more), tap-to-call, in English plus the 22 scheduled languages. Works with no internet. | `admin/constants/emergency_numbers_in.ts`, `admin/constants/emergency_i18n.ts`, `admin/inertia/pages/emergency.tsx` |
+| First aid manuals | New page that downloads the Indian First Aid Manual (English and Hindi) and the national snakebite treatment guidelines from their publishers onto the device, then opens them offline. | `admin/constants/first_aid_manuals.ts`, `admin/app/services/first_aid_service.ts`, `admin/inertia/pages/first-aid.tsx` |
+| Maps | The map opens on India, the 50 US state downloads are replaced by a one-click India download, and borders in Jammu & Kashmir and Ladakh follow India's depiction instead of lines of control. | `collections/maps.json`, `admin/app/utils/india_map_view.ts`, `admin/scripts/build_india_geodata.mjs` |
+
+## Install
+
+On a Debian-based machine (Ubuntu recommended), with sudo rights:
+
+```bash
+sudo apt-get update && \
+sudo apt-get install -y curl && \
+curl -fsSL https://raw.githubusercontent.com/defaultF1/project-nomad-india/refs/heads/main/install/install_nomad.sh \
+  -o install_nomad.sh && \
+sudo bash install_nomad.sh
+```
+
+Then open `http://localhost:8080`. The installer pulls this fork's own image, `ghcr.io/defaultf1/project-nomad-india`, which is built for 64-bit Intel/AMD machines only. The updater and disk-monitor helper containers are unchanged from upstream and still use Crosstalk Solutions' published images. Update checks look at this repository's releases, not upstream's.
+
+## Known gaps
+
+- **Borders need a legal check.** The replacement boundary lines come from Natural Earth's India point-of-view data at 1:10 million scale. They are approximate at street zoom, place labels inside the map tiles are unchanged, and none of it is Survey of India data. Have the map checked against Survey of India depictions first.
+- **Translations are unreviewed.** The 22 language packs were machine-written. 13 are complete and 9 (Maithili, Konkani, Sanskrit, Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali) cover only the core labels and fall back to English. The page always shows the English label alongside. Each language needs a native-speaker review.
+- **First aid manuals are not in this repository.** They are copyrighted by the Indian Red Cross Society, St John Ambulance (India) and the Ministry of Health, and are fetched from the publisher at the user's request. If a publisher moves a file, update its `url` in `admin/constants/first_aid_manuals.ts`.
+- **Emergency numbers were verified on 2026-12-18.** Re-verify before each release; each entry records its source.
+- **Branding.** The Apache licence does not cover the "Project NOMAD" name or logo. Replace the logo and remaining name references before launch.
+
+Everything below this line is the upstream README.
+
+---
+
 <div align="center">
 <img src="admin/public/nomad-primary.svg" width="200" alt="Project NOMAD"/>
 
