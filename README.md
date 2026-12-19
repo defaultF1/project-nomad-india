@@ -13,7 +13,7 @@ NOMAD India turns one computer into a private, offline library. You install it o
 | Emergency Numbers | 19 verified Indian emergency numbers and helplines (112, 100, 101, 108 and more), tap-to-call, in English and the 22 scheduled languages. Works with no internet. |
 | First Aid Manuals | The Indian First Aid Manual (English and Hindi) and the national snakebite treatment guidelines, downloaded once from their publishers and then readable offline. |
 | India Maps | Offline maps that open on India, with a one-button India download. Borders in Jammu & Kashmir and Ladakh follow India's depiction. |
-| Indian-language Library | Wikipedia, a medical encyclopedia, dictionaries, textbooks and science simulations in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi and Assamese. |
+| Indian-language Library | Wikipedia and a medical encyclopedia in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi and Assamese, plus dictionaries, textbooks and science simulations for most of them. |
 | Information Library | Offline English Wikipedia, medical references, repair guides and more (Kiwix). |
 | Education | Khan Academy courses with student progress (Kolibri). |
 | AI Assistant | A local chat assistant that can answer from documents you upload (Ollama). |

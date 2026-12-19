@@ -181,8 +181,9 @@ export const EMERGENCY_NUMBERS_IN: EmergencyNumber[] = [
     group: 'travel',
     label: 'Tourist helpline',
     note: '24 hours, 12 languages.',
-    source:
-      'https://tourism.gov.in/sites/default/files/2026-02/Ministry%20of%20Tourism%20has%20set%20up%20a%2024x7%20Multi-Lingual%20Tourist%20Helpline.pdf',
+    // The Ministry of Tourism's own PDF links return "not found" to automated
+    // requests, so this cites an Indian embassy page that states the same facts.
+    source: 'https://www.indembassysweden.gov.in/page/tourist-help-line-in-india/',
   },
   {
     labelKey: 'lpg',
