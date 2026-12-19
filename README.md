@@ -22,7 +22,9 @@ NOMAD India turns one computer into a private, offline library. You install it o
 
 ## Install
 
-On a Debian-based machine (Ubuntu recommended) with a 64-bit Intel or AMD processor and sudo rights:
+**New to this? Follow the [step-by-step install guide](INSTALL.md).** It covers Windows and Ubuntu in plain language, including how to open it from your phone.
+
+The short version, on a Debian-based machine (Ubuntu recommended) with a 64-bit Intel or AMD processor and sudo rights:
 
 ```bash
 sudo apt-get update && \
