@@ -2,7 +2,7 @@
 
 **Offline knowledge for India: Wikipedia, courses, maps, emergency numbers and first aid, with no internet needed.**
 
-Inspired by Project NOMAD.
+Inspired by [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad).
 
 NOMAD India turns one computer into a private, offline library. You install it once while online, choose what to download, and from then on it works with no connection. Phones and laptops on the same Wi-Fi can open it in a browser.
 
